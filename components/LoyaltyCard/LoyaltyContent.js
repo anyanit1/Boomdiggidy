@@ -13,7 +13,7 @@ function LoyaltyContent({ userLoyaltyCard }) {
     return (
         <View style={styles.loyaltyContent}>
             <Text>You have # of stamps available</Text>
-            <FlatList 
+            <FlatList
                 data={userLoyaltyCard}
                 renderItem={renderStamp}
                 keyExtractor={(stamp) => stamp.id}
@@ -28,14 +28,15 @@ export default LoyaltyContent;
 const styles = StyleSheet.create({
     loyaltyContent: {
         marginTop: 64,
-            marginHorizontal: 32,
-            padding: 16,
-            borderRadius: 10,
-            backgroundColor: Colors.primary1,
-            elevation: 5,
-            shadowColor: 'black',
-            shadowOffset: { width: 1, height: 1 },
-            shadowOpacity: 1,
-            shadowRadius: 5,
+        marginBottom: 64,
+        marginHorizontal: 32,
+        padding: 16,
+        borderRadius: 10,
+        backgroundColor: Colors.primary1,
+        elevation: 5,
+        shadowColor: 'black',
+        shadowOffset: { width: 1, height: 1 },
+        shadowOpacity: 1,
+        shadowRadius: 5,
     }
 });
