@@ -1,4 +1,3 @@
-// import axios from 'axios';
 import { useContext, useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from "react-native";
 import { AuthContext } from '../store/auth-context';
