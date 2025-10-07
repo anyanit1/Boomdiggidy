@@ -4,9 +4,12 @@ import { AuthContext } from '../store/auth-context';
 import { LoyaltyContext } from '../store/loyalty-context';
 import { getUserDetails } from "../util/auth";
 
+import { useNavigation } from '@react-navigation/native';
+
 import LoyaltyContent from '../components/LoyaltyCard/LoyaltyContent';
 import LoadingOverlay from '../components/ui/LoadingOverlay';
 import ErrorOverlay from '../components/ui/ErrorOverlay';
+import Button from '../components/ui/Button';
 
 function HomepageScreen() {
     const [isFetching, setIsFetching] = useState(true);
@@ -53,12 +56,14 @@ function HomepageScreen() {
     }
 
     const loyaltyCard = loyaltyCtx.userLoyaltyCard;
- 
+    const navigation = useNavigation();
+
     return (
         <View style={StyleSheet.rootContainer}>
             <Text style={StyleSheet.title}>Homepage</Text>
             <Text>Your User ID is: {userId}</Text>
             <LoyaltyContent userLoyaltyCard={loyaltyCard} />
+            <Button>Scan a new stamp!</Button>
         </View>
     );
 }
@@ -76,5 +81,5 @@ const styles = StyleSheet.create({
         fontSize: 20,
         fontWeight: 'bold',
         marginBottom: 8
-    }
+    },
 })
