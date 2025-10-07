@@ -11,8 +11,9 @@ import { Colors } from './constants/styles';
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import AuthContextProvider, { AuthContext } from './store/auth-context';
-import StampContextProvider from './store/stamp-context';
+import LoyaltyContextProvider from './store/loyalty-context';
 import { useContext, useEffect, useState } from 'react';
+
 
 
 const Stack = createNativeStackNavigator();
@@ -101,9 +102,9 @@ export default function App() {
     <>
       <StatusBar style="light" />
       <AuthContextProvider>
-        <StampContextProvider>
+        <LoyaltyContextProvider>
           <Root />
-        </StampContextProvider>
+        </LoyaltyContextProvider>
       </AuthContextProvider>
     </>
   );

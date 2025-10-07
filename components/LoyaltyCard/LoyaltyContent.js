@@ -1,18 +1,32 @@
-import { StyleSheet, View, Text } from "react-native";
+import { StyleSheet, View, Text, FlatList } from "react-native";
 import { Colors } from "../../constants/styles";
 
-function StampContent({ user }) {
+import StampItem from "./StampItem";
+
+function renderStamp(stampData) {
     return (
-        <View style={styles.stampContent}>
+        <StampItem {...stampData.item} />
+    )
+}
+
+function LoyaltyContent({ userLoyaltyCard }) {
+    return (
+        <View style={styles.loyaltyContent}>
             <Text>You have # of stamps available</Text>
+            <FlatList 
+                data={userLoyaltyCard}
+                renderItem={renderStamp}
+                keyExtractor={(stamp) => stamp.id}
+            />
+
         </View>
     );
 }
 
-export default StampContent;
+export default LoyaltyContent;
 
 const styles = StyleSheet.create({
-    stampContent: {
+    loyaltyContent: {
         marginTop: 64,
             marginHorizontal: 32,
             padding: 16,

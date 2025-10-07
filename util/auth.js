@@ -18,14 +18,14 @@ async function authenticate(mode, email, password) {
     const userToken = response.data.idToken;
     const userId = response.data.localId;
 
-    const token = {userToken, userId};
+    const token = { userToken, userId };
 
     return token;
 }
 
-export function getUserDetails(token, userId) {
-    const response = axios.get(BACKEND_URL + `/users/${userId}.json?auth=` + token);
-
+export async function getUserDetails(token, userId) {
+    const response = await axios.get(BACKEND_URL + `/users/${userId}.json?auth=` + token);
+    
     return response;
 }
 
@@ -35,7 +35,8 @@ export function addUserDetails(token, userId, firstName, lastName, email) {
         lastName: lastName,
         email: email,
         student: true,
-        stamps: { stamp: 0, freeClass: 0 }
+        stamps: 0,
+        freeClasses: 0
     });
 }
 

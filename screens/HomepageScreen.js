@@ -1,13 +1,13 @@
 // import axios from 'axios';
 import { useContext, useEffect, useState } from 'react';
-
 import { StyleSheet, Text, View } from "react-native";
+import { AuthContext } from '../store/auth-context';
+import { LoyaltyContext } from '../store/loyalty-context';
+import { getUserDetails } from "../util/auth";
+
+import LoyaltyContent from '../components/LoyaltyCard/LoyaltyContent';
 import LoadingOverlay from '../components/ui/LoadingOverlay';
 import ErrorOverlay from '../components/ui/ErrorOverlay';
-import { AuthContext } from '../store/auth-context';
-import { StampContext } from '../store/stamp-context';
-import { getUserDetails } from "../util/auth";
-import StampContent from '../components/Stamps/StampContent';
 
 function HomepageScreen() {
     const [isFetching, setIsFetching] = useState(true);
@@ -17,22 +17,31 @@ function HomepageScreen() {
     const token = authCtx.token;
     const userId = authCtx.userId;
 
-    const stampsCtx = useContext(StampContext);
+    const loyaltyCtx = useContext(LoyaltyContext);
 
     useEffect(() => {
         async function userDetails() {
             setIsFetching(true);
             try {
                 const userDetails = await getUserDetails(token, userId);
-                console.log(JSON.stringify(userDetails));
-               // stampsCtx.getUser(userDetails);
-            } catch (error) {
-                setError('Could not fetch user details!')
-            }
+                const userCard = [];
 
+                const cardObj = {
+                    id: userId,
+                    email: userDetails.data.email,
+                    firstName: userDetails.data.firstName,
+                    lastName: userDetails.data.lastName,
+                    student: userDetails.data.student,
+                    stamps: userDetails.data.stamps,
+                    freeClasses: userDetails.data.freeClasses
+                }
+                userCard.push(cardObj);
+                loyaltyCtx.setLoyalty(userCard);
+            } catch (error) {
+                setError('Could not fetch user details!');
+            }
             setIsFetching(false);
         }
-
         userDetails();
     }, []);
 
@@ -44,13 +53,13 @@ function HomepageScreen() {
         return <LoadingOverlay />
     }
 
-    const user = StampContext.userDetails;
-
+    const loyaltyCard = loyaltyCtx.userLoyaltyCard;
+ 
     return (
         <View style={StyleSheet.rootContainer}>
             <Text style={StyleSheet.title}>Homepage</Text>
             <Text>Your User ID is: {userId}</Text>
-            <StampContent user={user} />
+            <LoyaltyContent userLoyaltyCard={loyaltyCard} />
         </View>
     );
 }
